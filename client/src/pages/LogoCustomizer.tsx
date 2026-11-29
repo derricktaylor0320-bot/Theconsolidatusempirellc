@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
@@ -86,6 +86,10 @@ export default function LogoCustomizer() {
   const [error, setError] = useState<string | null>(null);
   const [shipToState, setShipToState] = useShipToState();
   const { toast } = useToast();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [logoId]);
 
   const logo = logoId ? allLogos[logoId] : null;
   const availableGarments = garmentTypes;
