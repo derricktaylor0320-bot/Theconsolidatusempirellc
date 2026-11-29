@@ -92,42 +92,23 @@ import logoFeminineEdHardyCrest from "@assets/feminine/logo_feminine_ed_hardy_cr
 import logoFeminineEagleCrownHotPink from "@assets/feminine/logo_feminine_eagle_crown_hot_pink.png";
 import logoFeminineEagleCrownPurple from "@assets/feminine/logo_feminine_eagle_crown_purple.png";
 
-// Seasonal Football Teams Sports Edition — canonical artwork folder:
-// attached_assets/seasonal-football-sports-edition/.
-import footballAtlantaFalcons from "@assets/seasonal-football-sports-edition/atl_falcons.jpg";
-import footballBaltimoreRavens from "@assets/seasonal-football-sports-edition/bal_ravens.jpeg";
-import footballBuffaloBills from "@assets/seasonal-football-sports-edition/buf_bills.jpeg";
-import footballCarolinaPanthers from "@assets/seasonal-football-sports-edition/car_panthers.jpg";
-import footballChicagoBears from "@assets/seasonal-football-sports-edition/chi_bears.jpeg";
-import footballCincinnatiBengals from "@assets/seasonal-football-sports-edition/cin_bengals.jpg";
-import footballClevelandBrowns from "@assets/seasonal-football-sports-edition/cle_browns.jpeg";
-import footballDallasCowboys from "@assets/seasonal-football-sports-edition/dal_cowboys.jpeg";
-import footballDetroitLions from "@assets/seasonal-football-sports-edition/det_lions.jpg";
-import footballGreenBayPackers from "@assets/seasonal-football-sports-edition/gb_packers.jpg";
-import footballIndianapolisColts from "@assets/seasonal-football-sports-edition/ind_colts.jpeg";
-import footballJacksonvilleJaguars from "@assets/seasonal-football-sports-edition/jax_jaguars.jpg";
-import footballKansasCityChiefs from "@assets/seasonal-football-sports-edition/kc_chiefs.png";
-import footballLosAngelesChargers from "@assets/seasonal-football-sports-edition/lac_chargers.jpg";
-import footballLosAngelesRams from "@assets/seasonal-football-sports-edition/lar_rams.jpg";
-import footballMiamiDolphins from "@assets/seasonal-football-sports-edition/mia_dolphins.jpeg";
-import footballMinnesotaVikings from "@assets/seasonal-football-sports-edition/min_vikings.jpg";
-import footballNewEnglandPatriots from "@assets/seasonal-football-sports-edition/ne_patriots.png";
-import footballNewOrleansSaints from "@assets/seasonal-football-sports-edition/no_saints.jpg";
-import footballNewYorkGiants from "@assets/seasonal-football-sports-edition/nyg_giants.jpg";
-import footballNewYorkJets from "@assets/seasonal-football-sports-edition/nyj_jets.jpeg";
-import footballPhiladelphiaEagles from "@assets/seasonal-football-sports-edition/phi_eagles.jpg";
-import footballPittsburghSteelers from "@assets/seasonal-football-sports-edition/pit_steelers.png";
-import footballRaidersLegacy from "@assets/seasonal-football-sports-edition/lv_raiders_legacy.jpg";
-import footballSanFrancisco49ers from "@assets/seasonal-football-sports-edition/sf_49ers.png";
-import footballSeattleSeahawks from "@assets/seasonal-football-sports-edition/sea_seahawks.jpg";
-import footballTampaBayBuccaneers from "@assets/seasonal-football-sports-edition/tb_buccaneers.jpg";
-import footballWashingtonCommanders from "@assets/seasonal-football-sports-edition/was_commanders.jpg";
 import {
-  FOOTBALL_SPORTS_EDITION_SECTION,
-  FOOTBALL_TEAM_DESIGNS,
-  footballTeamLogoAlt,
-  type FootballTeamLogoId,
-} from "@shared/footballTeams";
+  FOUNDERS_THREE_DESIGNS,
+  FOUNDERS_THREE_SECTION,
+  type FoundersThreeLogoId,
+} from "@shared/foundersThree";
+
+import logoTceTripleEagleSilverRed from "@assets/founders-three/logo_tce_triple_eagle_silver_red.png";
+import logoTceTripleEagleGoldRed from "@assets/founders-three/logo_tce_triple_eagle_gold_red.png";
+import logoTceTripleEagleSilverOrange from "@assets/founders-three/logo_tce_triple_eagle_silver_orange.jpg";
+import logoTceTripleEagleNaturalGold from "@assets/founders-three/logo_tce_triple_eagle_natural_gold.png";
+import logoTceTripleEagleGoldBlue from "@assets/founders-three/logo_tce_triple_eagle_gold_blue.png";
+import logoTceTripleEagleChrome from "@assets/founders-three/logo_tce_triple_eagle_chrome.png";
+import logoTceTripleEaglePurpleSilver from "@assets/founders-three/logo_tce_triple_eagle_purple_silver.jpg";
+import logoTceDiamondMonogramGold from "@assets/founders-three/logo_tce_diamond_monogram_gold.jpg";
+import logoTceCubeEagleChrome from "@assets/founders-three/logo_tce_cube_eagle_chrome.jpg";
+import logoFoundersThreeCubeChrome from "@assets/founders-three/logo_founders_three_cube_chrome.jpg";
+import logoTceCubeEagleGold from "@assets/founders-three/logo_tce_cube_eagle_gold.jpg";
 
 export interface LogoEntry {
   src: string;
@@ -136,52 +117,31 @@ export interface LogoEntry {
   section: string;
 }
 
-const footballTeamImages: Record<FootballTeamLogoId, string> = {
-  "500": footballAtlantaFalcons,
-  "501": footballBaltimoreRavens,
-  "502": footballBuffaloBills,
-  "503": footballCarolinaPanthers,
-  "504": footballChicagoBears,
-  "505": footballCincinnatiBengals,
-  "506": footballClevelandBrowns,
-  "507": footballDallasCowboys,
-  "508": footballDetroitLions,
-  "509": footballGreenBayPackers,
-  "510": footballIndianapolisColts,
-  "511": footballJacksonvilleJaguars,
-  "512": footballKansasCityChiefs,
-  "513": footballLosAngelesChargers,
-  "514": footballLosAngelesRams,
-  "515": footballMiamiDolphins,
-  "516": footballMinnesotaVikings,
-  "517": footballNewEnglandPatriots,
-  "518": footballNewOrleansSaints,
-  "519": footballNewYorkGiants,
-  "520": footballNewYorkJets,
-  "521": footballPhiladelphiaEagles,
-  "522": footballPittsburghSteelers,
-  "523": footballRaidersLegacy,
-  "524": footballSanFrancisco49ers,
-  "525": footballSeattleSeahawks,
-  "526": footballTampaBayBuccaneers,
-  "527": footballWashingtonCommanders,
+const foundersThreeImages: Record<FoundersThreeLogoId, string> = {
+  "600": logoTceTripleEagleSilverRed,
+  "601": logoTceTripleEagleGoldRed,
+  "602": logoTceTripleEagleSilverOrange,
+  "603": logoTceTripleEagleNaturalGold,
+  "604": logoTceTripleEagleGoldBlue,
+  "605": logoTceTripleEagleChrome,
+  "606": logoTceTripleEaglePurpleSilver,
+  "607": logoTceDiamondMonogramGold,
+  "608": logoTceCubeEagleChrome,
+  "609": logoFoundersThreeCubeChrome,
+  "610": logoTceCubeEagleGold,
 };
 
-export const FOOTBALL_TEAM_LOGO_IDS = FOOTBALL_TEAM_DESIGNS.map(
-  ({ id }) => id,
-);
-
-const footballTeamLogos = Object.fromEntries(
-  FOOTBALL_TEAM_DESIGNS.map((team) => [
-    team.id,
+const foundersThreeLogos = Object.fromEntries(
+  FOUNDERS_THREE_DESIGNS.map((design) => [
+    design.id,
     {
-      src: footballTeamImages[team.id],
-      alt: footballTeamLogoAlt(team.name),
-      color: team.name,
-      section: FOOTBALL_SPORTS_EDITION_SECTION,
+      src: foundersThreeImages[design.id],
+      alt: design.alt,
+      color: design.name,
+      section: FOUNDERS_THREE_SECTION,
     },
   ]),
-) as Record<FootballTeamLogoId, LogoEntry>;
+) as Record<FoundersThreeLogoId, LogoEntry>;
 
 export const allLogos: Record<string, LogoEntry> = {
   "200": { src: logoGold3D, alt: "Gold 3D Emblem", color: "Gold 3D", section: "Canvas Collection" },
@@ -200,11 +160,11 @@ export const allLogos: Record<string, LogoEntry> = {
   "213": { src: logoBrownGold, alt: "Brown & Gold Emblem", color: "Brown & Gold", section: "Canvas Collection" },
   "214": { src: logoTeal, alt: "Teal Emblem", color: "Teal", section: "Canvas Collection" },
   "215": { src: logoLimeGreen, alt: "Lime Green Emblem", color: "Lime Green", section: "Canvas Collection" },
-  "216": { src: logoMasterpieceTrident, alt: "Masterpiece Trident Three Crest - D. Taylor, C. Oliver, J. Young Jr.", color: "Masterpiece Trident", section: "Canvas Collection" },
+  "216": { src: logoMasterpieceTrident, alt: "Masterpiece Trident Three Crest - D. Taylor, C. Oliver, J. Young Jr.", color: "Masterpiece Trident", section: FOUNDERS_THREE_SECTION },
   "217": { src: medallionCorePrinciples, alt: "10 Core Principles Medallion", color: "Core Principles Medallion", section: "Canvas Collection" },
   "218": { src: logoAccessoriesEagle, alt: "Khomplete Khemistri Apparel & Accessories Eagle", color: "Maroon & Gold Eagle", section: "Canvas Collection" },
   "221": { src: logoPrideRainbow, alt: "Khomplete Khemistri Apparel Pride Rainbow Crest", color: "Pride Rainbow", section: "Canvas Collection" },
-  "222": { src: logoFoundersTrident, alt: "Founders' Trident Three Crest - D. Taylor, C. Oliver, J. Young Jr.", color: "Founders' Trident", section: "Canvas Collection" },
+  "222": { src: logoFoundersTrident, alt: "Founders' Trident Three Crest - D. Taylor, C. Oliver, J. Young Jr.", color: "Founders' Trident", section: FOUNDERS_THREE_SECTION },
   "223": { src: logoGoldenEagle, alt: "Golden Eagle Circular Emblem", color: "Golden Eagle Circular", section: "Canvas Collection" },
   "224": { src: logoKkElementsBadge, alt: "Khomplete Khemistri Elements Golden Shield", color: "Elements Golden Shield", section: "Canvas Collection" },
   "225": { src: logoSilverPinkFeminine, alt: "Khomplete Khemistri Apparel Silver & Pink Feminine Medallion", color: "Silver & Pink", section: "Canvas Collection" },
@@ -252,11 +212,11 @@ export const allLogos: Record<string, LogoEntry> = {
   "140": { src: logoKkElementsShieldBlackSilver, alt: "Khomplete Khemistri Elements Shield - Black & Silver", color: "Elements Shield Black & Silver", section: "Badge of Honor" },
   "141": { src: logoKkElementsBadge, alt: "Khomplete Khemistri Elements Golden Shield", color: "Elements Golden Shield", section: "Badge of Honor" },
   // Founders Crest I — three colorways (Navy & Silver, Charcoal & Purple, Gold & Brown)
-  "142": { src: logoFoundersCrestINavySilver, alt: "The Founders Crest I - Navy & Silver Est. 2020", color: "Founders Crest I Navy & Silver", section: "Badge of Honor" },
-  "143": { src: logoFoundersCrestICharcoalPurple, alt: "The Founders Crest I - Charcoal & Purple Est. 2020", color: "Founders Crest I Charcoal & Purple", section: "Badge of Honor" },
-  "144": { src: logoFoundersCrestIGoldBrown, alt: "The Founders Crest I - Gold & Brown Est. 2020", color: "Founders Crest I Gold & Brown", section: "Badge of Honor" },
+  "142": { src: logoFoundersCrestINavySilver, alt: "The Founders Crest I - Navy & Silver Est. 2020", color: "Founders Crest I Navy & Silver", section: FOUNDERS_THREE_SECTION },
+  "143": { src: logoFoundersCrestICharcoalPurple, alt: "The Founders Crest I - Charcoal & Purple Est. 2020", color: "Founders Crest I Charcoal & Purple", section: FOUNDERS_THREE_SECTION },
+  "144": { src: logoFoundersCrestIGoldBrown, alt: "The Founders Crest I - Gold & Brown Est. 2020", color: "Founders Crest I Gold & Brown", section: FOUNDERS_THREE_SECTION },
   // Founders Crest II — royal blue & gold trident crest
-  "145": { src: logoFoundersCrestII, alt: "The Founders Crest II - Royal Blue & Gold Est. 2020", color: "Founders Crest II Blue & Gold", section: "Badge of Honor" },
+  "145": { src: logoFoundersCrestII, alt: "The Founders Crest II - Royal Blue & Gold Est. 2020", color: "Founders Crest II Blue & Gold", section: FOUNDERS_THREE_SECTION },
   // Female Logos — crowned eagle, heart gem, axe & trident crests
   "146": { src: logoFeminineEagleCrownHotPink, alt: "Khomplete Khemistri Apparel Feminine Crowned Eagle Crest - Hot Pink Est. 2020", color: "Feminine Crowned Eagle Hot Pink", section: "Badge of Honor" },
   "147": { src: logoFeminineEagleCrownPurple, alt: "Khomplete Khemistri Apparel Feminine Crowned Eagle Crest - Purple Est. 2020", color: "Feminine Crowned Eagle Purple", section: "Badge of Honor" },
@@ -275,14 +235,14 @@ export const allLogos: Record<string, LogoEntry> = {
   "401": { src: compassKMG1, alt: "KKMG LLC Compass", color: "KKMG LLC Compass", section: "Compass Collection" },
   "402": { src: compassKMG2, alt: "KKMG LLC Compass II", color: "KKMG LLC Compass II", section: "Compass Collection" },
   "403": { src: compassSunburst, alt: "Khomplete Khemistri Apparel Sunburst Emblem", color: "Apparel Sunburst", section: "Compass Collection" },
-  ...footballTeamLogos,
+  ...foundersThreeLogos,
 };
 
 // Khomplete Khemistri Elements shields in the logo picker (Badge of Honor + #224 Canvas).
 export const KK_ELEMENTS_LOGO_IDS = ["224", "130", "140", "141"] as const;
 
 // Featured feminine crests for /feminine — Royalty Badge of Honor Female Logos (#131–#139, #146–#147).
-// Elements shields: #130, #140, #141 (+ #224 Canvas). Founders: #142–#145. Polo emblems
+// Elements shields: #130, #140, #141 (+ #224 Canvas). Founders live in Founders Three. Polo emblems
 // use #131 and #132–#138 (pearl griffins through Red & Gold).
 export const FEMININE_LOGO_IDS = ["131", "132", "133", "134", "135", "136", "137", "138", "139", "146", "147"] as const;
 
@@ -320,10 +280,6 @@ export const MASCULINE_FOLDER_LOGO_IDS = [
   "118",
   ...MALE_POLO_LOGO_IDS,
   "128",
-  "142",
-  "143",
-  "144",
-  "145",
   "301",
   "309",
   "310",
@@ -334,10 +290,10 @@ export const MASCULINE_FOLDER_LOGO_IDS = [
 // follow as gender pick-filters.
 const BRAND_SECTION_ORDER = [
   "Badge of Honor",
+  FOUNDERS_THREE_SECTION,
   "Canvas Collection",
   "Shield of Honor",
   "Compass Collection",
-  FOOTBALL_SPORTS_EDITION_SECTION,
 ] as const;
 
 export const LOGO_SECTIONS: { name: string; ids: string[] }[] = (() => {

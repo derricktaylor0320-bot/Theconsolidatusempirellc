@@ -32,7 +32,6 @@ export default function Footer() {
               <li><Link href="/canvas" className="hover:text-primary transition-colors">Our Story</Link></li>
               <li><Link href="/number-three" className="hover:text-primary transition-colors">The Number Three</Link></li>
               <li><Link href="/apparel" className="hover:text-primary transition-colors">Apparel</Link></li>
-              <li><Link href="/football-teams" className="hover:text-primary transition-colors">Football Sports Edition</Link></li>
               <li><Link href="/feminine" className="hover:text-primary transition-colors">Feminine Collection</Link></li>
               <li><Link href="/masculine" className="hover:text-primary transition-colors">Masculine Collection</Link></li>
               <li><Link href="/accessories" className="hover:text-primary transition-colors">Accessories</Link></li>
