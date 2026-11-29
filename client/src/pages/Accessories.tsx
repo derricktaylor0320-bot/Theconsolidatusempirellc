@@ -5,13 +5,8 @@ import BrandSectionBanner from "@/components/BrandSectionBanner";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
-import { Car, Trophy, UtensilsCrossed } from "lucide-react";
+import { Car } from "lucide-react";
 import { groupProductVariants } from "@/lib/productVariants";
-import {
-  FLOOR_MAT_UNIT_PRICE_CENTS,
-  gameDayBundlePriceDollars,
-} from "@shared/footballGameDayBundle";
-import { CUTTING_BOARD_SAMPLE_PHOTOS } from "@shared/footballCuttingBoard";
 import accessoriesSectionArt from "@assets/generated_images/kk_accessories_apparel_banner.jpeg";
 import HomeCareLaundryCollection from "@/components/HomeCareLaundryCollection";
 
@@ -60,7 +55,7 @@ export default function Accessories() {
   const floorMatsPrice =
     floorMatsProduct?.price != null
       ? parseFloat(floorMatsProduct.price)
-      : FLOOR_MAT_UNIT_PRICE_CENTS / 100;
+      : 99;
   const floorMatsHref = floorMatsProduct?.priceId
     ? `/product/${floorMatsProduct.priceId}`
     : "#custom-car-floor-mats";
@@ -77,7 +72,7 @@ export default function Accessories() {
 
         <HomeCareLaundryCollection />
 
-        <div className="mb-12 grid gap-6 lg:grid-cols-3">
+        <div className="mb-12 grid gap-6 lg:grid-cols-1 max-w-xl">
           <div
             className="rounded-2xl border border-primary/30 bg-secondary/40 p-6"
             data-testid="card-accessories-floor-mats"
@@ -111,81 +106,6 @@ export default function Accessories() {
                 data-testid="link-accessories-floor-mats"
               >
                 Shop Floor Mats — ${floorMatsPrice}
-              </Button>
-            </Link>
-          </div>
-
-          <div className="rounded-2xl border border-primary/30 bg-secondary/40 p-6">
-            <div className="mb-3 flex items-center gap-2 text-primary">
-              <UtensilsCrossed className="h-5 w-5" />
-              <span className="text-xs font-bold uppercase tracking-wider">
-                Football Sports Edition
-              </span>
-            </div>
-            <h2 className="font-display text-xl font-bold uppercase text-foreground">
-              Team Cooking Boards
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Handmade NFL cutting boards with your team crest in colored resin.
-              $50 each · 2 for $90 — buy now with one click.
-            </p>
-            <div
-              className="mt-4 grid grid-cols-2 gap-3"
-              data-testid="accessories-cutting-board-samples"
-            >
-              {CUTTING_BOARD_SAMPLE_PHOTOS.map((sample) => (
-                <figure
-                  key={sample.teamLogoId}
-                  className="overflow-hidden rounded-xl border border-primary/25 bg-black/20"
-                >
-                  <img
-                    src={sample.src}
-                    alt={sample.alt}
-                    className="aspect-[4/3] w-full object-cover"
-                    loading="lazy"
-                    data-testid={`img-accessories-board-${sample.teamLogoId}`}
-                  />
-                  <figcaption className="px-2 py-1.5 text-center text-[10px] font-bold uppercase tracking-wider text-primary">
-                    {sample.teamName}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-            <Link href="/football-teams#cutting-boards">
-              <Button className="mt-4 font-display uppercase tracking-wider" data-testid="link-football-cutting-boards">
-                Shop Cutting Boards
-              </Button>
-            </Link>
-          </div>
-
-          <div className="rounded-2xl border border-primary/30 bg-secondary/40 p-6">
-            <div className="mb-3 flex items-center gap-2 text-primary">
-              <Trophy className="h-5 w-5" />
-              <span className="text-xs font-bold uppercase tracking-wider">
-                Sports Bundle
-              </span>
-            </div>
-            <h2 className="font-display text-xl font-bold uppercase text-foreground">
-              Game Day Bundle
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Team-logo car floor mats paired with a handmade cutting board.
-              One flat ${gameDayBundlePriceDollars()} price with your team crest
-              on both.
-            </p>
-            <figure className="mt-4 overflow-hidden rounded-xl border border-primary/25 bg-black/20">
-              <img
-                src={FLOOR_MATS_IMAGE}
-                alt="Game Day Bundle — custom team-logo car floor mats"
-                className="aspect-[4/3] w-full object-contain p-3"
-                loading="lazy"
-                data-testid="img-accessories-game-day-mats"
-              />
-            </figure>
-            <Link href="/football-teams#game-day-bundle">
-              <Button className="mt-4 font-display uppercase tracking-wider" data-testid="link-football-game-day-bundle">
-                <Trophy className="mr-2 h-4 w-4" />
-                Shop Game Day Bundle
               </Button>
             </Link>
           </div>

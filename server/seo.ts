@@ -9,7 +9,6 @@ const INDEXABLE_PATHS = [
   "/number-three",
   "/canvas",
   "/apparel",
-  "/football-teams",
   "/feminine",
   "/masculine",
   "/accessories",

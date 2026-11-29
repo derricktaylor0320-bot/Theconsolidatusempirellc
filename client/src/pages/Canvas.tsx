@@ -23,10 +23,9 @@ import logoOrange from "@assets/logo_orange.jpg";
 import logoBrownGold from "@assets/logo_brown_gold.jpg";
 import logoTeal from "@assets/logo_teal.jpg";
 import logoLimeGreen from "@assets/logo_lime_green.jpg";
-import logoMasterpieceTrident from "@assets/logo_masterpiece_trident_three.png";
 import medallionCorePrinciples from "@assets/copilot_image_1781210586301_1781211927468.jpeg";
 
-// Badge of Honor Collection — crests 100-128 + Elements #130/#140/#141 + Female Logos #131-139 + Founders #142-145
+// Badge of Honor Collection — crests 100-128 + Elements #130/#140/#141 + Female Logos #131-139
 import shieldBlackWhite from "@assets/Screenshot_20251126_205145_Photos_1764208360832.jpg";
 import shieldBlueGold from "@assets/Screenshot_20251126_205125_Photos_1764208373884.jpg";
 import crestBlueValuesSwords from "@assets/image000009_1781214860404.jpg";
@@ -78,7 +77,23 @@ import logoKkApparelLeatherCrest from "@assets/logo_kk_apparel_leather_swords_cr
 import logoFoundersCrestINavySilver from "@assets/masculine/logo_founders_crest_i_navy_silver.png";
 import logoFoundersCrestICharcoalPurple from "@assets/masculine/logo_founders_crest_i_charcoal_purple.png";
 import logoFoundersCrestIGoldBrown from "@assets/masculine/logo_founders_crest_i_gold_brown.png";
+import logoFoundersCrestII from "@assets/masculine/logo_founders_crest_ii_blue_gold.png";
+import logoMasterpieceTrident from "@assets/logo_masterpiece_trident_three.png";
+import logoFoundersTrident from "@assets/logo_founders_trident_three.jpg";
 
+// Founders Three Collection — new emblems 600-610
+import logoTceTripleEagleSilverRed from "@assets/founders-three/logo_tce_triple_eagle_silver_red.png";
+import logoTceTripleEagleGoldRed from "@assets/founders-three/logo_tce_triple_eagle_gold_red.png";
+import logoTceTripleEagleSilverOrange from "@assets/founders-three/logo_tce_triple_eagle_silver_orange.jpg";
+import logoTceTripleEagleNaturalGold from "@assets/founders-three/logo_tce_triple_eagle_natural_gold.png";
+import logoTceTripleEagleGoldBlue from "@assets/founders-three/logo_tce_triple_eagle_gold_blue.png";
+import logoTceTripleEagleChrome from "@assets/founders-three/logo_tce_triple_eagle_chrome.png";
+import logoTceTripleEaglePurpleSilver from "@assets/founders-three/logo_tce_triple_eagle_purple_silver.jpg";
+import logoTceDiamondMonogramGold from "@assets/founders-three/logo_tce_diamond_monogram_gold.jpg";
+import logoTceCubeEagleChrome from "@assets/founders-three/logo_tce_cube_eagle_chrome.jpg";
+import logoFoundersThreeCubeChrome from "@assets/founders-three/logo_founders_three_cube_chrome.jpg";
+import logoTceCubeEagleGold from "@assets/founders-three/logo_tce_cube_eagle_gold.jpg";
+import { FOUNDERS_THREE_SECTION } from "@shared/foundersThree";
 
 // Accessory logos — Canvas Collection (118) + Badge of Honor crossed swords (115-116)
 // + Shield of Honor (309-310)
@@ -88,7 +103,6 @@ import logoKKShieldSwords from "@assets/generated_images/kk_shield_with_swords.p
 import logoKKACrossedSwords from "@assets/generated_images/kka_crossed_swords_logo.png";
 import logoPrideRainbow from "@assets/1781582068026_1781668463902.png";
 import logoKKAShield from "@assets/masculine/logo_kka_shield_royal_blue_silver.png";
-import logoFoundersTrident from "@assets/logo_founders_trident_three.jpg";
 
 // Compass Collection — 400-403
 import compassKKApparel from "@assets/copilot_image_1781366430242_1781369724345.jpeg";
@@ -106,7 +120,6 @@ import logoPearlGriffinCottonCandy from "@assets/feminine/logo_pearl_griffin_cot
 import logoPearlGriffinPurple from "@assets/feminine/logo_pearl_griffin_purple.png";
 import logoPearlGriffinNavy from "@assets/feminine/logo_pearl_griffin_navy.png";
 import logoPearlGriffinRedGold from "@assets/feminine/logo_pearl_griffin_red_gold.png";
-import logoFoundersCrestII from "@assets/masculine/logo_founders_crest_ii_blue_gold.png";
 import logoFeminineEdHardyCrest from "@assets/feminine/logo_feminine_ed_hardy_crest.png";
 import logoFeminineEagleCrownHotPink from "@assets/feminine/logo_feminine_eagle_crown_hot_pink.png";
 import logoFeminineEagleCrownPurple from "@assets/feminine/logo_feminine_eagle_crown_purple.png";
@@ -129,11 +142,9 @@ export default function Canvas() {
     { id: "213", src: logoBrownGold, alt: "Brown & Gold Emblem", color: "Brown & Gold" },
     { id: "214", src: logoTeal, alt: "Teal Emblem", color: "Teal" },
     { id: "215", src: logoLimeGreen, alt: "Lime Green Emblem", color: "Lime Green" },
-    { id: "216", src: logoMasterpieceTrident, alt: "Masterpiece Trident Three Crest - D. Taylor, C. Oliver, J. Young Jr.", color: "Masterpiece Trident" },
     { id: "217", src: medallionCorePrinciples, alt: "10 Core Principles Medallion", color: "Core Principles Medallion" },
     { id: "218", src: logoAccessoriesEagle, alt: "Khomplete Khemistri Apparel & Accessories Eagle", color: "Maroon & Gold Eagle" },
     { id: "221", src: logoPrideRainbow, alt: "Khomplete Khemistri Apparel Pride Rainbow Crest", color: "Pride Rainbow" },
-    { id: "222", src: logoFoundersTrident, alt: "Founders' Trident Three Crest - D. Taylor, C. Oliver, J. Young Jr.", color: "Founders' Trident" },
     { id: "223", src: logoGoldenEagle, alt: "Golden Eagle Circular Emblem", color: "Golden Eagle Circular" },
     { id: "224", src: logoKkElementsBadge, alt: "Khomplete Khemistri Elements Golden Shield", color: "Elements Golden Shield" },
     { id: "225", src: logoSilverPinkFeminine, alt: "Khomplete Khemistri Apparel Silver & Pink Feminine Medallion", color: "Silver & Pink" },
@@ -188,10 +199,27 @@ export default function Canvas() {
     { id: "130", src: logoKkElementsShieldBlueSilver, alt: "Khomplete Khemistri Elements Shield - Royal Blue & Silver", color: "Elements Shield Blue & Silver", featured: true },
     { id: "140", src: logoKkElementsShieldBlackSilver, alt: "Khomplete Khemistri Elements Shield - Black & Silver", color: "Elements Shield Black & Silver", featured: true },
     { id: "141", src: logoKkElementsBadge, alt: "Khomplete Khemistri Elements Golden Shield", color: "Elements Golden Shield", featured: true },
-    { id: "142", src: logoFoundersCrestINavySilver, alt: "The Founders Crest I - Navy & Silver Est. 2020", color: "Founders Crest I Navy & Silver", featured: true },
-    { id: "143", src: logoFoundersCrestICharcoalPurple, alt: "The Founders Crest I - Charcoal & Purple Est. 2020", color: "Founders Crest I Charcoal & Purple", featured: true },
-    { id: "144", src: logoFoundersCrestIGoldBrown, alt: "The Founders Crest I - Gold & Brown Est. 2020", color: "Founders Crest I Gold & Brown", featured: true },
-    { id: "145", src: logoFoundersCrestII, alt: "The Founders Crest II - Royal Blue & Gold Est. 2020", color: "Founders Crest II Blue & Gold", featured: true },
+  ];
+
+  // Founders Three Collection — legacy founders + new number-three emblems
+  const foundersThree = [
+    { id: "142", src: logoFoundersCrestINavySilver, alt: "The Founders Crest I - Navy & Silver Est. 2020", color: "Founders Crest I Navy & Silver" },
+    { id: "143", src: logoFoundersCrestICharcoalPurple, alt: "The Founders Crest I - Charcoal & Purple Est. 2020", color: "Founders Crest I Charcoal & Purple" },
+    { id: "144", src: logoFoundersCrestIGoldBrown, alt: "The Founders Crest I - Gold & Brown Est. 2020", color: "Founders Crest I Gold & Brown" },
+    { id: "145", src: logoFoundersCrestII, alt: "The Founders Crest II - Royal Blue & Gold Est. 2020", color: "Founders Crest II Blue & Gold" },
+    { id: "216", src: logoMasterpieceTrident, alt: "Masterpiece Trident Three Crest - D. Taylor, C. Oliver, J. Young Jr.", color: "Masterpiece Trident" },
+    { id: "222", src: logoFoundersTrident, alt: "Founders' Trident Three Crest - D. Taylor, C. Oliver, J. Young Jr.", color: "Founders' Trident" },
+    { id: "600", src: logoTceTripleEagleSilverRed, alt: "The Consolidatus Empire LLC Triple Eagle Crest - Silver & Red", color: "Triple Eagle Silver & Red" },
+    { id: "601", src: logoTceTripleEagleGoldRed, alt: "The Consolidatus Empire LLC Triple Eagle Crest - Gold & Red", color: "Triple Eagle Gold & Red" },
+    { id: "602", src: logoTceTripleEagleSilverOrange, alt: "The Consolidatus Empire LLC Triple Eagle Crest - Silver & Orange", color: "Triple Eagle Silver & Orange" },
+    { id: "603", src: logoTceTripleEagleNaturalGold, alt: "The Consolidatus Empire LLC Triple Eagle Crest - Natural Gold", color: "Triple Eagle Natural Gold" },
+    { id: "604", src: logoTceTripleEagleGoldBlue, alt: "The Consolidatus Empire LLC Triple Eagle Crest - Gold & Blue", color: "Triple Eagle Gold & Blue" },
+    { id: "605", src: logoTceTripleEagleChrome, alt: "The Consolidatus Empire LLC Triple Eagle Crest - Chrome", color: "Triple Eagle Chrome" },
+    { id: "606", src: logoTceTripleEaglePurpleSilver, alt: "The Consolidatus Empire LLC Triple Eagle Crest - Purple & Silver", color: "Triple Eagle Purple & Silver" },
+    { id: "607", src: logoTceDiamondMonogramGold, alt: "The Consolidatus Empire LLC Diamond Monogram Crest - Gold", color: "Diamond Monogram Gold" },
+    { id: "608", src: logoTceCubeEagleChrome, alt: "The Consolidatus Empire LLC Cube Eagle Emblem - Chrome TCE", color: "TCE Cube Eagle Chrome" },
+    { id: "609", src: logoFoundersThreeCubeChrome, alt: "The Consolidatus Empire LLC Founders Three Cube Emblem - Chrome 3CE", color: "Founders Three Cube Chrome" },
+    { id: "610", src: logoTceCubeEagleGold, alt: "The Consolidatus Empire LLC Cube Eagle Emblem - Gold TCE", color: "TCE Cube Eagle Gold" },
   ];
 
   const honorShields = [
@@ -239,27 +267,58 @@ export default function Canvas() {
                 Our Branded Logo Collection
               </h1>
               <p className="mx-auto mt-4 max-w-2xl text-secondary-foreground/70">
-                Silver-blue empire crests across Royalty Badge, Canvas, Shield of Honor, and Compass.
+                Silver-blue empire crests across Founders Three, Royalty Badge, Canvas, Shield of Honor, and Compass.
               </p>
             </motion.div>
-            <div className="mx-auto max-w-4xl rounded-2xl border border-primary/45 bg-primary/10 p-6 text-center shadow-xl md:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.28em] text-primary">
-                New Seasonal Collection · August–February
-              </p>
-              <h2 className="mt-3 font-display text-2xl font-bold uppercase tracking-wide text-secondary-foreground md:text-3xl">
-                Football Teams Sports Edition
-              </h2>
-              <p className="mx-auto mt-3 max-w-2xl text-secondary-foreground/70">
-                Explore 28 football crests, then choose your garment and print
-                placement.
-              </p>
-              <Link
-                href="/football-teams"
-                className="mt-5 inline-flex rounded-full bg-primary px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-primary-foreground transition hover:bg-primary/90"
-                data-testid="link-football-collection"
+          </div>
+        </section>
+
+        {/* Founders Three Collection — founders logos & number-three emblems */}
+        <section className="py-24 bg-background">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2
+                className="text-3xl md:text-4xl font-display uppercase tracking-wide text-primary"
+                data-testid="heading-founders-three"
               >
-                Shop Football Sports Edition
-              </Link>
+                {FOUNDERS_THREE_SECTION}
+              </h2>
+              <p className="text-primary font-display text-sm uppercase tracking-[0.28em] mt-3">
+                17 Logos · Founders & Number Three
+              </p>
+              <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg">
+                Founders logos and number-three emblems honoring D. Taylor, C. Oliver, and J. Young Jr. — the trinity at the heart of the empire.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {foundersThree.map((logo, index) => (
+                <Link key={logo.id} href={`/customize/${logo.id}`} data-testid={`link-founders-three-${logo.id}`}>
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.05, duration: 0.5 }}
+                    className="group relative flex flex-col items-center justify-center bg-background rounded-xl p-4 border border-border hover:border-primary/40 overflow-hidden shadow-lg cursor-pointer bg-gradient-to-b from-background to-primary/5"
+                  >
+                    <div className="relative w-full aspect-square flex items-center justify-center">
+                      <img
+                        src={logo.src}
+                        alt={logo.alt}
+                        className="w-full h-full object-contain drop-shadow-2xl transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="mt-4 text-center">
+                      <span className="text-primary/60 text-sm font-mono">#{logo.id}</span>
+                      <p className="text-foreground font-display text-sm uppercase tracking-wide mt-1">{logo.color}</p>
+                      <span className="text-xs text-primary/80 uppercase tracking-widest mt-2 block">Founders Three</span>
+                    </div>
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 rounded-xl">
+                      <span className="text-white font-display text-lg uppercase tracking-wide">Customize</span>
+                    </div>
+                  </motion.div>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
@@ -281,7 +340,7 @@ export default function Canvas() {
                 Versatile Royalty Badge of Honor Collection
               </h2>
               <p className="text-primary font-display text-sm uppercase tracking-[0.28em] mt-3">
-                Our Biggest Collection · 40 Logos
+                Our Biggest Collection · 36 Logos
               </p>
               <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg">
                 Male and female crests to match your mood and your vibe — which one do you want to ride with? Brotherhood, Unity, and Strength.
@@ -386,10 +445,10 @@ export default function Canvas() {
                 Versatile Canvas Collection
               </h2>
               <p className="text-primary font-display text-sm uppercase tracking-[0.28em] mt-3">
-                25 Logos · Match Your Mood & Vibe
+                23 Logos · Match Your Mood & Vibe
               </p>
               <p className="text-secondary-foreground/60 mt-4 max-w-2xl mx-auto">
-                25 vibrant circular logos to match your mood and your vibe — which one do you want to ride with? One vision. Representing the multifaceted nature of our empire and celebrating our diverse community.
+                23 vibrant circular logos to match your mood and your vibe — which one do you want to ride with? One vision. Representing the multifaceted nature of our empire and celebrating our diverse community.
               </p>
             </div>
 

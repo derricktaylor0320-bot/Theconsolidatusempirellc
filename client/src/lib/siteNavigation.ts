@@ -46,7 +46,7 @@ export const SITE_LINK_CATEGORIES: SiteLinkCategoryMeta[] = [
 /**
  * Desktop row layout for the full 22-destination directory (7 + 7 + 8).
  */
-export const SITE_DIRECTORY_ROW_LAYOUT = [7, 7, 9] as const;
+export const SITE_DIRECTORY_ROW_LAYOUT = [7, 7, 8] as const;
 
 /**
  * The canonical order for the global site directory.
@@ -80,12 +80,6 @@ export const SITE_LINKS: SiteLink[] = [
     category: "creative",
   },
   { href: "/apparel", label: "Apparel", compactLabel: "Apparel", category: "shop" },
-  {
-    href: "/football-teams",
-    label: "Football Teams Sports Edition",
-    compactLabel: "Football Teams",
-    category: "shop",
-  },
   {
     href: "/feminine",
     label: "Feminine Collection",

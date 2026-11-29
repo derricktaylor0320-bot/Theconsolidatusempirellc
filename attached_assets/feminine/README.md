@@ -42,7 +42,8 @@ shirts (copies + notes in `attached_assets/female-polo-shirts/`).
 Polos ship fixed — left chest, right sleeve, and inside tag — with no placement
 customization.
 
-Founders Crests occupy **#242–#245** in the main catalog (not listed here).
+Founders crests live in the **Founders Three Collection** (`#142`–`#145`, `#216`,
+`#222`, and `#600`–`#610`) — not listed in this feminine folder.
 
 ## Also kept here for easy picking
 - `logo_kk_elements_embroidered_crest.png` — product reference art for the satin robe (not in the logo catalog)

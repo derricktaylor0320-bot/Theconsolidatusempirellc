@@ -6,10 +6,7 @@
 // client/src/lib/logoCatalog.ts (the client source of truth that also pairs each
 // logo with its image). When you add or rename a logo there, update this list
 // too — otherwise checkout will reject the new logo on customized products.
-import {
-  FOOTBALL_TEAM_DESIGNS,
-  footballTeamLogoAlt,
-} from "./footballTeams";
+import { FOUNDERS_THREE_DESIGNS } from "./foundersThree";
 
 export const LOGO_ALTS: string[] = [
   // Canvas Collection
@@ -29,7 +26,6 @@ export const LOGO_ALTS: string[] = [
   "Brown & Gold Emblem",
   "Teal Emblem",
   "Lime Green Emblem",
-  "Masterpiece Trident Three Crest - D. Taylor, C. Oliver, J. Young Jr.",
   "10 Core Principles Medallion",
   "Khomplete Khemistri Apparel & Accessories Eagle",
   "Golden Eagle Circular Emblem",
@@ -68,10 +64,6 @@ export const LOGO_ALTS: string[] = [
   "The Consolidatus Empire LLC Standalone Crest - Est. 2020",
   "Khomplete Khemistri Elements Shield - Royal Blue & Silver",
   "Khomplete Khemistri Elements Shield - Black & Silver",
-  "The Founders Crest I - Navy & Silver Est. 2020",
-  "The Founders Crest I - Charcoal & Purple Est. 2020",
-  "The Founders Crest I - Gold & Brown Est. 2020",
-  "The Founders Crest II - Royal Blue & Gold Est. 2020",
   // Badge of Honor — Female Logos (pearl-crown griffin crests)
   "Khomplete Khemistri Apparel Feminine Eagle Crest - Electric Blue & Silver Est. 2020",
   "Khomplete Khemistri Apparel & Accessories Pearl Griffin Crest - Blue Denim",
@@ -84,6 +76,14 @@ export const LOGO_ALTS: string[] = [
   "Khomplete Khemistri Apparel Feminine Ornate Eagle Crest - Ed Hardy Style Est. 2020",
   "Khomplete Khemistri Apparel Feminine Crowned Eagle Crest - Hot Pink Est. 2020",
   "Khomplete Khemistri Apparel Feminine Crowned Eagle Crest - Purple Est. 2020",
+  // Founders Three Collection (legacy founders / trident + new TCE emblems)
+  "The Founders Crest I - Navy & Silver Est. 2020",
+  "The Founders Crest I - Charcoal & Purple Est. 2020",
+  "The Founders Crest I - Gold & Brown Est. 2020",
+  "The Founders Crest II - Royal Blue & Gold Est. 2020",
+  "Masterpiece Trident Three Crest - D. Taylor, C. Oliver, J. Young Jr.",
+  "Founders' Trident Three Crest - D. Taylor, C. Oliver, J. Young Jr.",
+  ...FOUNDERS_THREE_DESIGNS.map((design) => design.alt),
   // Shield of Honor
   "The Golden Eagle Shield",
   "Navy & Gold Eagle Shield",
@@ -103,10 +103,6 @@ export const LOGO_ALTS: string[] = [
   "Khomplete Khemistri Apparel Sunburst Emblem",
   // Canvas Collection (Pride)
   "Khomplete Khemistri Apparel Pride Rainbow Crest",
-  // Canvas Collection (founders' trident crest)
-  "Founders' Trident Three Crest - D. Taylor, C. Oliver, J. Young Jr.",
-  // Seasonal Football Teams Sports Edition
-  ...FOOTBALL_TEAM_DESIGNS.map((team) => footballTeamLogoAlt(team.name)),
 ];
 
 export const LOGO_ALT_SET: Set<string> = new Set(LOGO_ALTS);

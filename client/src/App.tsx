@@ -41,7 +41,6 @@ import ResetPasswordPage from "@/pages/ResetPasswordPage";
 import SsoDemo from "@/pages/SsoDemo";
 import Orders from "@/pages/Orders";
 import Profile from "@/pages/Profile";
-import FootballTeams from "@/pages/FootballTeams";
 import FuelPerks from "@/pages/FuelPerks";
 import ContactConsent from "@/pages/ContactConsent";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
@@ -85,7 +84,6 @@ function Router() {
       <Route path="/privacy" component={PrivacyPolicy} />
       <Route path="/terms" component={TermsOfService} />
       <Route path="/apparel" component={Apparel} />
-      <Route path="/football-teams" component={FootballTeams} />
       <Route path="/feminine" component={Feminine} />
       <Route path="/masculine" component={Masculine} />
       <Route path="/accessories" component={Accessories} />
