@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { useParams, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
@@ -9,26 +9,11 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Minus, Plus, ShoppingCart, Check, AlertCircle } from "lucide-react";
+import { ArrowLeft, ShoppingCart, Check, AlertCircle } from "lucide-react";
 import { allLogos } from "@/lib/logoCatalog";
 import ShipStateTaxSummary, { useShipToState } from "@/components/ShipStateTaxSummary";
 import { trackBeginCheckout } from "@/lib/analytics";
 import { placementSurchargeDollars } from "@shared/customization";
-import {
-  GAME_DAY_BUNDLE_FEATURES,
-  gameDayBundlePriceDollars,
-  gameDayBundleSavingsDollars,
-  NFL_GAME_DAY_BUNDLE_GARMENT_ID,
-} from "@shared/footballGameDayBundle";
-import {
-  CUTTING_BOARD_FEATURES,
-  CUTTING_BOARD_GARMENT_QUERY_PARAM,
-  cuttingBoardTotalDollars,
-  NFL_CUTTING_BOARD_GARMENT_ID,
-} from "@shared/footballCuttingBoard";
-import { FOOTBALL_SPORTS_EDITION_SECTION } from "@shared/footballTeams";
-
-const MAX_CUTTING_BOARD_QTY = 10;
 
 const garmentTypes = [
   { id: "short-sleeve", name: "Short Sleeve T-Shirt", basePrice: 30, category: "tops" },
@@ -43,20 +28,6 @@ const garmentTypes = [
   { id: "tumbler-20oz", name: "20oz Insulated Travel Tumbler", basePrice: 34.99, category: "accessories" },
   { id: "tumbler-30oz", name: "30oz Insulated Travel Tumbler", basePrice: 39.99, category: "accessories" },
   { id: "tumbler-40oz", name: "40oz Insulated Travel Tumbler", basePrice: 45, category: "accessories" },
-  {
-    id: NFL_CUTTING_BOARD_GARMENT_ID,
-    name: "NFL Handmade Cutting Board",
-    basePrice: 50,
-    category: "cutting-board",
-    footballOnly: true,
-  },
-  {
-    id: NFL_GAME_DAY_BUNDLE_GARMENT_ID,
-    name: "Game Day Bundle (Floor Mats + Cutting Board)",
-    basePrice: gameDayBundlePriceDollars(),
-    category: "game-day-bundle",
-    footballOnly: true,
-  },
 ];
 
 const topPlacementOptions = [
@@ -110,7 +81,6 @@ export default function LogoCustomizer() {
   const { logoId } = useParams<{ logoId: string }>();
   const [, setLocation] = useLocation();
   const [selectedGarment, setSelectedGarment] = useState<string>("");
-  const [cuttingBoardQty, setCuttingBoardQty] = useState(1);
   const [selectedPlacements, setSelectedPlacements] = useState<string[]>(["front-left-chest"]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -118,46 +88,11 @@ export default function LogoCustomizer() {
   const { toast } = useToast();
 
   const logo = logoId ? allLogos[logoId] : null;
-  const isFootballLogo = logo?.section === FOOTBALL_SPORTS_EDITION_SECTION;
-  const availableGarments = garmentTypes.filter(
-    (g) => !g.footballOnly || isFootballLogo,
-  );
-  const backHref =
-    logo?.section === FOOTBALL_SPORTS_EDITION_SECTION
-      ? "/football-teams"
-      : "/canvas";
-  const backLabel =
-    logo?.section === FOOTBALL_SPORTS_EDITION_SECTION
-      ? "Back to Football Sports Edition"
-      : "Back to Logo Collection";
+  const availableGarments = garmentTypes;
+  const backHref = "/canvas";
+  const backLabel = "Back to Logo Collection";
   
   const selectedGarmentData = availableGarments.find(g => g.id === selectedGarment);
-  const isCuttingBoard = selectedGarmentData?.category === "cutting-board";
-  const isGameDayBundle = selectedGarmentData?.category === "game-day-bundle";
-  const isSpecialFootballOrder = isCuttingBoard || isGameDayBundle;
-  const orderSummaryRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const garmentParam = params.get(CUTTING_BOARD_GARMENT_QUERY_PARAM);
-    if (logo?.section !== FOOTBALL_SPORTS_EDITION_SECTION) return;
-
-    if (
-      garmentParam === NFL_CUTTING_BOARD_GARMENT_ID ||
-      garmentParam === NFL_GAME_DAY_BUNDLE_GARMENT_ID
-    ) {
-      setSelectedGarment(garmentParam);
-      if (garmentParam === NFL_CUTTING_BOARD_GARMENT_ID) {
-        setCuttingBoardQty(1);
-      }
-      window.requestAnimationFrame(() => {
-        orderSummaryRef.current?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      });
-    }
-  }, [logoId, logo?.section]);
   const placementOptions =
     selectedGarmentData?.category === "bottoms"
       ? bottomPlacementOptions
@@ -198,14 +133,6 @@ export default function LogoCustomizer() {
     const garment = availableGarments.find(g => g.id === selectedGarment);
     if (!garment) return 0;
 
-    if (garment.category === "cutting-board") {
-      return cuttingBoardTotalDollars(cuttingBoardQty);
-    }
-
-    if (garment.category === "game-day-bundle") {
-      return gameDayBundlePriceDollars();
-    }
-
     let price = garment.basePrice;
     price += placementSurchargeDollars(selectedPlacements.length);
     return price;
@@ -223,16 +150,10 @@ export default function LogoCustomizer() {
     const prevCategory = selectedGarmentData?.category;
     const nextCategory = newGarment?.category;
     setSelectedGarment(value);
-    if (nextCategory === "cutting-board") {
-      setCuttingBoardQty(1);
-    }
-    if (prevCategory !== nextCategory && !isSpecialFootballCategory(nextCategory)) {
+    if (prevCategory !== nextCategory) {
       setSelectedPlacements([defaultPlacementFor(nextCategory)]);
     }
   };
-
-  const isSpecialFootballCategory = (category?: string) =>
-    category === "cutting-board" || category === "game-day-bundle";
 
   const handleCheckout = async () => {
     setError(null);
@@ -261,14 +182,10 @@ export default function LogoCustomizer() {
     
     try {
       const garment = availableGarments.find(g => g.id === selectedGarment);
-      const placements = isSpecialFootballOrder
-        ? isGameDayBundle
-          ? "Team crest on floor mats and cutting board"
-          : "Team crest embedded in board design"
-        : selectedPlacements.map(p => {
-            const opt = placementOptions.find(opt => opt.id === p);
-            return opt ? `${opt.name} (${opt.dimensions})` : "";
-          }).filter(Boolean).join(" + ");
+      const placements = selectedPlacements.map(p => {
+        const opt = placementOptions.find(opt => opt.id === p);
+        return opt ? `${opt.name} (${opt.dimensions})` : "";
+      }).filter(Boolean).join(" + ");
       
       const response = await fetch("/api/create-custom-checkout", {
         method: "POST",
@@ -278,9 +195,9 @@ export default function LogoCustomizer() {
           logoName: logo.color,
           garmentType: garment?.name,
           garmentId: selectedGarment,
-          placements: isSpecialFootballOrder ? ["team-design"] : selectedPlacements,
+          placements: selectedPlacements,
           placementDescription: placements,
-          quantity: isCuttingBoard ? cuttingBoardQty : 1,
+          quantity: 1,
           totalPrice: calculatePrice() * 100,
           shipToState,
         }),
@@ -300,7 +217,7 @@ export default function LogoCustomizer() {
               item_id: selectedGarment || logoId || "custom-garment",
               item_name: `${logo.color} — ${garment?.name || "Custom garment"}`,
               price: checkoutValue,
-              quantity: isCuttingBoard ? cuttingBoardQty : 1,
+              quantity: 1,
               item_category: garment?.category || "custom",
             },
           ],
@@ -371,14 +288,10 @@ export default function LogoCustomizer() {
               <div>
                 <h1 className="text-4xl font-display font-bold uppercase mb-2">
                   Customize Your{" "}
-                  <span className="text-primary">
-                    {isFootballLogo ? "Team Gear" : "Apparel"}
-                  </span>
+                  <span className="text-primary">Apparel</span>
                 </h1>
                 <p className="text-muted-foreground">
-                  {isFootballLogo
-                    ? "Select apparel, accessories, or a handmade NFL cutting board below."
-                    : "Select your garment type and placement options below."}
+                  Select your garment type and placement options below.
                 </p>
               </div>
 
@@ -490,161 +403,7 @@ export default function LogoCustomizer() {
                     ))}
                   </RadioGroup>
                 </div>
-                {isFootballLogo && (
-                  <div>
-                    <p className="text-sm text-muted-foreground mb-3 font-semibold uppercase tracking-wide">
-                      Game Day Kitchen
-                    </p>
-                    <RadioGroup
-                      value={selectedGarment}
-                      onValueChange={handleGarmentChange}
-                      className="grid gap-3"
-                    >
-                      {availableGarments
-                        .filter((g) => g.category === "cutting-board")
-                        .map((garment) => (
-                          <div key={garment.id} className="flex items-center">
-                            <RadioGroupItem
-                              value={garment.id}
-                              id={garment.id}
-                              className="peer sr-only"
-                              data-testid={`radio-garment-${garment.id}`}
-                            />
-                            <Label
-                              htmlFor={garment.id}
-                              className="flex items-center justify-between w-full p-4 bg-secondary rounded-lg border-2 border-transparent peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/10 cursor-pointer transition-all hover:bg-secondary/80"
-                            >
-                              <span className="font-medium">{garment.name}</span>
-                              <span className="text-right">
-                                <span className="block text-primary font-bold">$50</span>
-                                <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">
-                                  2 for $90
-                                </span>
-                              </span>
-                            </Label>
-                          </div>
-                        ))}
-                    </RadioGroup>
-                  </div>
-                )}
-                {isFootballLogo && (
-                  <div>
-                    <p className="text-sm text-muted-foreground mb-3 font-semibold uppercase tracking-wide">
-                      Game Day Bundle
-                    </p>
-                    <RadioGroup
-                      value={selectedGarment}
-                      onValueChange={handleGarmentChange}
-                      className="grid gap-3"
-                    >
-                      {availableGarments
-                        .filter((g) => g.category === "game-day-bundle")
-                        .map((garment) => (
-                          <div key={garment.id} className="flex items-center">
-                            <RadioGroupItem
-                              value={garment.id}
-                              id={garment.id}
-                              className="peer sr-only"
-                              data-testid={`radio-garment-${garment.id}`}
-                            />
-                            <Label
-                              htmlFor={garment.id}
-                              className="flex items-center justify-between w-full p-4 bg-secondary rounded-lg border-2 border-transparent peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/10 cursor-pointer transition-all hover:bg-secondary/80"
-                            >
-                              <span className="font-medium">{garment.name}</span>
-                              <span className="text-right">
-                                <span className="block text-primary font-bold">
-                                  ${garment.basePrice}
-                                </span>
-                                <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">
-                                  Save ${gameDayBundleSavingsDollars()}
-                                </span>
-                              </span>
-                            </Label>
-                          </div>
-                        ))}
-                    </RadioGroup>
-                  </div>
-                )}
               </div>
-
-              {isGameDayBundle && (
-                <div className="space-y-4" data-testid="game-day-bundle-options">
-                  <h3 className="text-xl font-display font-bold uppercase">
-                    2. Bundle Includes
-                  </h3>
-                  <div className="space-y-2 rounded-lg bg-secondary p-4">
-                    <ul className="text-sm text-muted-foreground space-y-1 list-disc pl-5">
-                      {GAME_DAY_BUNDLE_FEATURES.map((feature, i) => (
-                        <li key={i}>{feature}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              )}
-
-              {isCuttingBoard && (
-                <div className="space-y-4" data-testid="cutting-board-options">
-                  <h3 className="text-xl font-display font-bold uppercase">
-                    2. Choose Quantity
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    $50 per board — grab two for $90. Each board features your
-                    team crest in a handcrafted hardwood design.
-                  </p>
-                  <div className="flex items-center gap-4 rounded-lg bg-secondary p-4">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="icon"
-                      disabled={cuttingBoardQty <= 1}
-                      onClick={() => setCuttingBoardQty((q) => Math.max(1, q - 1))}
-                      aria-label="Decrease quantity"
-                      data-testid="button-cutting-board-qty-decrease"
-                    >
-                      <Minus className="h-4 w-4" />
-                    </Button>
-                    <span
-                      className="min-w-[3ch] text-center text-2xl font-display font-bold"
-                      data-testid="text-cutting-board-qty"
-                    >
-                      {cuttingBoardQty}
-                    </span>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="icon"
-                      disabled={cuttingBoardQty >= MAX_CUTTING_BOARD_QTY}
-                      onClick={() =>
-                        setCuttingBoardQty((q) =>
-                          Math.min(MAX_CUTTING_BOARD_QTY, q + 1),
-                        )
-                      }
-                      aria-label="Increase quantity"
-                      data-testid="button-cutting-board-qty-increase"
-                    >
-                      <Plus className="h-4 w-4" />
-                    </Button>
-                    <span className="text-sm text-muted-foreground">
-                      {cuttingBoardQty === 2
-                        ? "Pair price applied — $90"
-                        : cuttingBoardQty > 2
-                          ? "Bundle pricing applied"
-                          : "$50 each"}
-                    </span>
-                  </div>
-                  <div className="space-y-2 rounded-lg bg-secondary p-4">
-                    <p className="text-sm font-semibold uppercase tracking-wide text-primary">
-                      Handmade Details
-                    </p>
-                    <ul className="text-sm text-muted-foreground space-y-1 list-disc pl-5">
-                      {CUTTING_BOARD_FEATURES.map((feature, i) => (
-                        <li key={i}>{feature}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              )}
 
               {selectedGarment && accessoryFeatures[selectedGarment] && (
                 <div className="space-y-2 rounded-lg bg-secondary p-4" data-testid="accessory-features">
@@ -657,7 +416,6 @@ export default function LogoCustomizer() {
                 </div>
               )}
 
-              {!isSpecialFootballOrder && (
               <div className="space-y-4">
                 <h3 className="text-xl font-display font-bold uppercase">
                   2. Select Logo Placement
@@ -703,10 +461,8 @@ export default function LogoCustomizer() {
                   </p>
                 )}
               </div>
-              )}
 
               <Card
-                ref={orderSummaryRef}
                 id="custom-order-summary"
                 className="bg-primary/10 border-primary/30 scroll-mt-24"
               >
@@ -722,21 +478,12 @@ export default function LogoCustomizer() {
                     {selectedGarment && (
                       <p>
                         Item: {availableGarments.find(g => g.id === selectedGarment)?.name}
-                        {isCuttingBoard ? ` × ${cuttingBoardQty}` : ""}
                       </p>
                     )}
-                    {!isSpecialFootballOrder && (
                     <p>Placement: {selectedPlacements.map(p => 
                       placementOptions.find(opt => opt.id === p)?.name
                     ).join(" + ")}</p>
-                    )}
-                    {isCuttingBoard && (
-                      <p>Design: Team crest embedded in board</p>
-                    )}
-                    {isGameDayBundle && (
-                      <p>Design: Team crest on floor mats and cutting board</p>
-                    )}
-                    {!isSpecialFootballOrder && selectedPlacements.map(p => {
+                    {selectedPlacements.map(p => {
                       const opt = placementOptions.find(opt => opt.id === p);
                       return opt ? (
                         <p key={p} className="text-xs pl-2" data-testid={`summary-dimensions-${opt.id}`}>
@@ -780,13 +527,7 @@ export default function LogoCustomizer() {
                     data-testid="button-proceed-to-checkout"
                   >
                     <ShoppingCart className="mr-2 h-5 w-5" />
-                    {isSubmitting
-                      ? "Processing..."
-                      : isCuttingBoard
-                        ? "Buy Now — Cutting Board"
-                        : isGameDayBundle
-                          ? "Buy Now — Game Day Bundle"
-                          : "Proceed to Checkout"}
+                    {isSubmitting ? "Processing..." : "Proceed to Checkout"}
                   </Button>
                 </CardContent>
               </Card>
